@@ -1,40 +1,29 @@
+/**
+ * Not Found Screen
+ */
 import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
-
-import { Text, View } from '@/components/Themed';
+import { View, Text, StyleSheet, useColorScheme } from 'react-native';
+import { AlertCircle } from 'lucide-react-native';
+import { Colors, Typography, BorderRadius } from '../src/constants/theme';
 
 export default function NotFoundScreen() {
+  const isDark = useColorScheme() === 'dark';
+  const c = isDark ? Colors.dark : Colors.light;
+
   return (
     <>
       <Stack.Screen options={{ title: 'Oops!' }} />
-      <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
-
-        <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
-        </Link>
+      <View style={[s.root, { backgroundColor: c.background }]}>
+        <AlertCircle size={48} color={c.danger} />
+        <Text style={[s.title, { color: c.text, fontFamily: Typography.fonts.heading }]}>Page Not Found</Text>
+        <Link href="/" style={[s.link, { color: c.primary, fontFamily: Typography.fonts.bodySemibold }]}>Go to Home</Link>
       </View>
     </>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
-    fontSize: 14,
-    color: '#2e78b7',
-  },
+const s = StyleSheet.create({
+  root: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16 },
+  title: { fontSize: 20 },
+  link: { fontSize: 16, marginTop: 8 },
 });
